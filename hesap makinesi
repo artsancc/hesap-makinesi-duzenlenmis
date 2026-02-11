@@ -1,0 +1,126 @@
+class HesapMakinesi:
+    def __init__(self):
+        self.hafıza = []
+        self.menu = """
+        (1) Topla
+        (2) Çıkar
+        (3) Çarp
+        (4) Böl
+        (5) Karesini Hesapla
+        (6) Karekökünü Hesapla
+        (7) Yüzdelik Hesapla
+        (8) Genel Toplam
+        (c) Hafızayı Sıfırla
+        (q) Çıkış
+        """
+
+    def _sayı_al(self, mesaj):
+        #Kullanıcıdan sayı alır. 'ans' yazılırsa hafızadaki son değeri getirir.
+        #Bu yardımcı bir metottur (isminin başındaki _ bunu belirtir).
+        while True:
+            girdi = input(mesaj)
+
+            if girdi == "ans":
+                if len(self.hafıza) > 0:
+                    print(f"Hafızadan alınan değer: {self.hafıza[-1]}")
+                    return self.hafıza[-1]
+                else:
+                    print("Hafıza boş! Lütfen normal bir sayı girin.")
+                    continue
+
+            try:
+                # int yerine float kullanıyoruz ki ondalıklı sayıları da desteklesin
+                return float(girdi)
+            except ValueError:
+                print("Hata: Lütfen geçerli bir sayı girin!")
+
+    def _sonuç_kaydet(self, sonuç):
+        #Sonucu ekrana yazar ve hafızaya ekler.
+        print(f"Sonuç: {sonuç}")
+        self.hafıza.append(sonuç)
+
+    def topla(self):
+        s1 = self._sayı_al("Toplama işlemi için ilk sayıyı girin: ")
+        s2 = self._sayı_al("Toplama işlemi için ikinci sayıyı girin: ")
+        self._sonuç_kaydet(s1 + s2)
+
+    def çıkar(self):
+        s1 = self._sayı_al("Çıkarma işlemi için ilk sayıyı girin: ")
+        s2 = self._sayı_al("Çıkarma işlemi için ikinci sayıyı girin: ")
+        self._sonuç_kaydet(s1 - s2)
+
+    def çarp(self):
+        s1 = self._sayı_al("Çarpma işlemi için ilk sayıyı girin: ")
+        s2 = self._sayı_al("Çarpma işlemi için ikinci sayıyı girin: ")
+        self._sonuç_kaydet(s1 * s2)
+
+    def böl(self):
+        s1 = self._sayı_al("Bölünen sayıyı girin: ")
+        s2 = self._sayı_al("Bölen sayıyı girin: ")
+        if s2 == 0:
+            print("Hata! Bir sayı 0'a bölünemez.")
+        else:
+            self._sonuç_kaydet(s1 / s2)
+
+    def kare_al(self):
+        s1 = self._sayı_al("Karesi alınacak sayıyı girin: ")
+        self._sonuç_kaydet(s1 ** 2)
+
+    def karekök_al(self):
+        s1 = self._sayı_al("Karekökü alınacak sayıyı girin: ")
+        if s1 < 0:
+            print("Hata! Negatif sayıların karekökü alınamaz.")
+        else:
+            self._sonuç_kaydet(s1 ** 0.5)
+
+    def yüzde_hesapla(self):
+        s1 = self._sayı_al("Yüzdeliği alınacak sayıyı girin: ")
+        s2 = self._sayı_al("Yüzde Oranı: ")
+        self._sonuç_kaydet(s1 * s2 / 100)
+
+    def genel_toplam(self):
+        if not self.hafıza:
+            print("Hafıza boş.")
+        else:
+            print(f"Hafızadaki tüm işlemlerin toplamı: {sum(self.hafıza)}")
+
+    def hafıza_sıfırla(self):
+        self.hafıza.clear()
+        print("Hafıza temizlendi.")
+
+    def çalıştır(self):
+        print("Hesap Makinesine Hoş Geldiniz")
+        print(self.menu)
+
+        while True:
+            seçim = input("\nİşlem Seçiniz (Menü için 'm'): ")
+
+            if seçim == 'q':
+                print("Çıkış yapılıyor...")
+                break
+            elif seçim == 'm':
+                print(self.menu)
+            elif seçim == '1':
+                self.topla()
+            elif seçim == '2':
+                self.çıkar()
+            elif seçim == '3':
+                self.çarp()
+            elif seçim == '4':
+                self.böl()
+            elif seçim == '5':
+                self.kare_al()
+            elif seçim == '6':
+                self.karekök_al()
+            elif seçim == '7':
+                self.yüzde_hesapla()
+            elif seçim == '8':
+                self.genel_toplam()
+            elif seçim == 'c':
+                self.hafıza_sıfırla()
+            else:
+                print("Geçersiz işlem! Tekrar deneyin.")
+
+if __name__ == "__main__":
+    makine = HesapMakinesi()
+    makine.çalıştır()
